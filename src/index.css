@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --gdg-blue: #4285F4;
+  --gdg-blue-primary: #1A73E8;
+  --gdg-green: #34A853;
+  --gdg-yellow: #F9AB00;
+  --gdg-red: #EA4335;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8F9FA;
+    color: #202124;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.google-bar {
+  background: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #4285F4 25%,
+    #EA4335 25%,
+    #EA4335 50%,
+    #F9AB00 50%,
+    #F9AB00 75%,
+    #34A853 75%,
+    #34A853 100%
+  );
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(32, 33, 36, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

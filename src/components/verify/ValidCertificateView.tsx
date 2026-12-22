@@ -37,8 +37,21 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function buildLinkedInPostUrl(verificationUrl: string): string {
-  return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(verificationUrl)}`;
+function buildLinkedInFeedPostUrl(
+  certificate: VerifiedCertificate,
+  certificateTypeLabel: string,
+  eventName: string,
+  verificationUrl: string
+): string {
+  const text = [
+    `Thrilled to share my ${certificateTypeLabel} for ${eventName} organized by GDG on Campus · Karpagam College of Engineering!`,
+    '',
+    `Credential ID: ${certificate.credentialId}`,
+    `Verify here: ${verificationUrl}`,
+    '',
+    '#GDGOnCampus #TechXmas2026 #KCE',
+  ].join('\n');
+  return `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;
 }
 
 function buildLinkedInAddCredentialUrl(
@@ -59,6 +72,15 @@ function buildLinkedInAddCredentialUrl(
   return `https://www.linkedin.com/profile/add?${params.toString()}`;
 }
 
+function triggerFileDownload(href: string, filename: string) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 export function ValidCertificateView({
   certificate,
   onVerifyAnother,
@@ -66,11 +88,12 @@ export function ValidCertificateView({
   const [copiedId, setCopiedId] = useState(false);
   const [sharedLink, setSharedLink] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [linkedInHint, setLinkedInHint] = useState(false);
   const qrContainerRef = useRef<HTMLDivElement | null>(null);
 
-  const verificationUrl =
-    certificate.verifyUrl ||
-    `${window.location.origin}/verify?=${encodeURIComponent(certificate.credentialId)}`;
+  const verificationUrl = `${window.location.origin}/verify?=${encodeURIComponent(
+    certificate.credentialId
+  )}`;
 
   const certificateTypeLabel = formatCertificateType(certificate);
   const eventName = certificate.eventName || 'TechXmas 2026';
@@ -80,7 +103,12 @@ export function ValidCertificateView({
   const issuingOrganization =
     certificate.issuer || 'GDG on Campus · Karpagam College of Engineering';
 
-  const linkedInPostUrl = buildLinkedInPostUrl(verificationUrl);
+  const linkedInPostUrl = buildLinkedInFeedPostUrl(
+    certificate,
+    certificateTypeLabel,
+    eventName,
+    verificationUrl
+  );
   const linkedInAddUrl = buildLinkedInAddCredentialUrl(
     certificate,
     certificateTypeLabel,
@@ -121,46 +149,41 @@ export function ValidCertificateView({
     }
   };
 
-  const handleDownloadCertificate = async () => {
-    if (downloading) return;
-    setDownloading(true);
+  const downloadCertificateFile = async () => {
+    const res = await fetch('/certificate-template.svg');
+    if (!res.ok) {
+      throw new Error('Certificate template unavailable.');
+    }
+    const templateSvg = await res.text();
 
-    try {
-      const res = await fetch('/certificate-template.svg');
-      if (!res.ok) {
-        throw new Error('Certificate template unavailable.');
-      }
-      const templateSvg = await res.text();
+    const fullName = certificate.participantName.trim();
+    const nameEsc = escapeXml(fullName);
+    let nameFontSize = 40;
+    if (fullName.length > 24) nameFontSize = 28;
+    else if (fullName.length > 18) nameFontSize = 33;
 
-      const fullName = certificate.participantName.trim();
-      const nameEsc = escapeXml(fullName);
-      let nameFontSize = 40;
-      if (fullName.length > 24) nameFontSize = 28;
-      else if (fullName.length > 18) nameFontSize = 33;
+    let certSvg = templateSvg.replace(
+      '<text id="name" x="42" y="292" font-size="40" font-weight="700">{{RECIPIENT_NAME}}</text>',
+      `<text id="name" x="42" y="292" font-size="${nameFontSize}" font-weight="700">${nameEsc}</text>`
+    );
+    certSvg = certSvg.replace('{{EVENT_DATE}}', escapeXml(eventDate));
+    certSvg = certSvg.replace('{{EVENT_VENUE}}', escapeXml(eventVenue));
+    certSvg = certSvg.replace(
+      '{{CERTIFICATE_ID}}',
+      escapeXml(`Credential ID: ${certificate.credentialId}`)
+    );
 
-      let certSvg = templateSvg.replace(
-        '<text id="name" x="42" y="292" font-size="40" font-weight="700">{{RECIPIENT_NAME}}</text>',
-        `<text id="name" x="42" y="292" font-size="${nameFontSize}" font-weight="700">${nameEsc}</text>`
-      );
-      certSvg = certSvg.replace('{{EVENT_DATE}}', escapeXml(eventDate));
-      certSvg = certSvg.replace('{{EVENT_VENUE}}', escapeXml(eventVenue));
-      certSvg = certSvg.replace(
-        '{{CERTIFICATE_ID}}',
-        escapeXml(`Credential ID: ${certificate.credentialId}`)
-      );
+    const qrSvgEl = qrContainerRef.current?.querySelector('svg');
+    if (qrSvgEl) {
+      const vb = qrSvgEl.getAttribute('viewBox') || '0 0 29 29';
+      const vbParts = vb.trim().split(/\s+/).map(Number);
+      const vbSize = vbParts[2] || 29;
+      const scale = (100 / vbSize).toFixed(4);
+      const innerMarkup = Array.from(qrSvgEl.querySelectorAll('path'))
+        .map((p) => p.outerHTML)
+        .join('');
 
-      // Extract rendered QR code paths from QRCodeSVG for embedded verification QR
-      const qrSvgEl = qrContainerRef.current?.querySelector('svg');
-      if (qrSvgEl) {
-        const vb = qrSvgEl.getAttribute('viewBox') || '0 0 29 29';
-        const vbParts = vb.trim().split(/\s+/).map(Number);
-        const vbSize = vbParts[2] || 29;
-        const scale = (100 / vbSize).toFixed(4);
-        const innerMarkup = Array.from(qrSvgEl.querySelectorAll('path'))
-          .map((p) => p.outerHTML)
-          .join('');
-
-        const qrGroup = `
+      const qrGroup = `
   <!-- Verification QR Code (${escapeXml(verificationUrl)}) -->
   <g id="qr-code" transform="translate(366 490)">
     <rect x="-8" y="-8" width="116" height="116" rx="8" fill="#ffffff" stroke="#dadce0" stroke-width="1"/>
@@ -169,59 +192,65 @@ export function ValidCertificateView({
     </g>
   </g>
 `;
-        certSvg = certSvg.replace('<metadata>', `${qrGroup}<metadata>`);
-      }
+      certSvg = certSvg.replace('<metadata>', `${qrGroup}<metadata>`);
+    }
 
-      const safeName = fullName
-        .replace(/[^a-zA-Z0-9_-]/g, '_')
-        .replace(/_+/g, '_')
-        .replace(/^_|_$/g, '');
-      const fileBase = `${safeName || 'Certificate'}_${certificate.certificateNumber}`;
+    const safeName = fullName
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .replace(/_+/g, '_')
+      .replace(/^_|_$/g, '');
+    const fileBase = `${safeName || 'Certificate'}_${certificate.certificateNumber}`;
 
-      // Render high-resolution PNG (2x: 1860 x 1426) via canvas
-      const svgBlob = new Blob([certSvg], { type: 'image/svg+xml;charset=utf-8' });
-      const svgUrl = URL.createObjectURL(svgBlob);
+    const svgBlob = new Blob([certSvg], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
 
-      try {
-        const img = new Image();
-        await new Promise<void>((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = () => reject(new Error('Failed to render certificate image.'));
-          img.src = svgUrl;
-        });
+    try {
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('Failed to render certificate image.'));
+        img.src = svgUrl;
+      });
 
-        const canvas = document.createElement('canvas');
-        canvas.width = 1860;
-        canvas.height = 1426;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas unavailable.');
+      const canvas = document.createElement('canvas');
+      canvas.width = 1860;
+      canvas.height = 1426;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas unavailable.');
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-        const pngUrl = canvas.toDataURL('image/png');
-        const link = document.createElement('a');
-        link.href = pngUrl;
-        link.download = `${fileBase}.png`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      } catch {
-        // Fallback to SVG download if canvas export fails
-        const link = document.createElement('a');
-        link.href = svgUrl;
-        link.download = `${fileBase}.svg`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      } finally {
-        URL.revokeObjectURL(svgUrl);
-      }
+      const pngUrl = canvas.toDataURL('image/png');
+      triggerFileDownload(pngUrl, `${fileBase}.png`);
+    } catch {
+      triggerFileDownload(svgUrl, `${fileBase}.svg`);
+    } finally {
+      URL.revokeObjectURL(svgUrl);
+    }
+  };
+
+  const handleDownloadCertificate = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadCertificateFile();
     } catch {
       // Ignore unexpected download errors
     } finally {
       setDownloading(false);
+    }
+  };
+
+  const handlePostOnLinkedIn = async () => {
+    window.open(linkedInPostUrl, '_blank', 'noopener,noreferrer');
+    setLinkedInHint(true);
+    window.setTimeout(() => setLinkedInHint(false), 8000);
+    try {
+      await downloadCertificateFile();
+    } catch {
+      // Ignore download errors if popup/template fetch fails
     }
   };
 
@@ -324,28 +353,35 @@ export function ValidCertificateView({
           </div>
 
           {/* LinkedIn Actions */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <a
-              href={linkedInPostUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-xs font-medium text-white transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5" />
-              <span>Post on LinkedIn</span>
-              <ExternalLink className="w-3 h-3 opacity-80" />
-            </a>
+          <div className="flex flex-col gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePostOnLinkedIn}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-xs font-medium text-white transition-colors cursor-pointer"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>Post certificate on LinkedIn</span>
+                <ExternalLink className="w-3 h-3 opacity-80" />
+              </button>
 
-            <a
-              href={linkedInAddUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-              <span>Add to LinkedIn Profile</span>
-              <ExternalLink className="w-3 h-3 text-[#5F6368]" />
-            </a>
+              <a
+                href={linkedInAddUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
+                <span>Add to LinkedIn Profile</span>
+                <ExternalLink className="w-3 h-3 text-[#5F6368]" />
+              </a>
+            </div>
+
+            {linkedInHint && (
+              <p className="text-xs text-[#137333]">
+                Your certificate PNG has been downloaded — click the Photo icon in the LinkedIn post window to attach it.
+              </p>
+            )}
           </div>
         </div>
 

@@ -349,9 +349,9 @@ export function ValidCertificateView({
           </div>
         </div>
 
-        {/* Structured Credential Metadata + Scannable QR */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6 items-start">
-          <dl className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {/* Structured Credential Metadata + Optional Authorized Public Preview */}
+        <div className="pt-6 space-y-6">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
               <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#137333]" />
@@ -440,39 +440,29 @@ export function ValidCertificateView({
             )}
           </dl>
 
-          {/* QR Code & Optional Authorized Public Preview */}
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col items-center justify-center p-5 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] text-center">
-              <div ref={qrContainerRef} className="p-3 bg-white rounded-xl border border-[#E8EAED]">
-                <QRCodeSVG
-                  value={verificationUrl}
-                  size={132}
-                  fgColor="#202124"
-                  bgColor="#FFFFFF"
-                />
-              </div>
-              <p className="mt-3 text-xs font-medium text-[#202124]">
-                Direct QR Verification
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#5F6368]">
-                Scan to open this verified record
-              </p>
-            </div>
-
-            {certificate.previewUrl && (
-              <div className="rounded-2xl border border-[#E8EAED] bg-[#F8F9FA] p-3">
-                <p className="text-xs font-medium text-[#5F6368] mb-2">
-                  Authorized Certificate Preview
-                </p>
-                <img
-                  src={certificate.previewUrl}
-                  alt={`Certificate preview for ${certificate.participantName}`}
-                  className="w-full rounded-xl border border-[#E8EAED] bg-white"
-                  loading="lazy"
-                />
-              </div>
-            )}
+          {/* Hidden QR source used when generating downloadable certificate */}
+          <div ref={qrContainerRef} className="sr-only" aria-hidden="true">
+            <QRCodeSVG
+              value={verificationUrl}
+              size={132}
+              fgColor="#202124"
+              bgColor="#FFFFFF"
+            />
           </div>
+
+          {certificate.previewUrl && (
+            <div className="rounded-2xl border border-[#E8EAED] bg-[#F8F9FA] p-3">
+              <p className="text-xs font-medium text-[#5F6368] mb-2">
+                Authorized Certificate Preview
+              </p>
+              <img
+                src={certificate.previewUrl}
+                alt={`Certificate preview for ${certificate.participantName}`}
+                className="w-full rounded-xl border border-[#E8EAED] bg-white"
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
 
         {/* Footer Action Row */}

@@ -267,50 +267,214 @@ export function ValidCertificateView({
         <div className="bg-[#34A853]" />
       </div>
 
-      <div className="p-6 sm:p-8">
-        {/* Recipient & Actions */}
-        <div className="pb-6 border-b border-slate-200 space-y-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] text-[#137333] text-xs font-bold uppercase tracking-wider mb-2">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Verified Official Certificate</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1E1E]">
-                {certificate.participantName}
-              </h2>
-              <p className="text-sm text-[#5F6368] mt-1">
-                {certificateTypeLabel} &middot;{' '}
-                <span className="font-semibold text-[#1E1E1E]">{eventName}</span>
-              </p>
+      <div className="p-6 sm:p-8 space-y-6">
+        {/* Top Recipient Header + Primary Download Action */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-xs font-bold uppercase tracking-wider mb-2.5">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Verified Official Certificate</span>
             </div>
-
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/40 text-xs font-bold text-[#137333]">
-              <span className="w-2 h-2 rounded-full bg-[#34A853]" aria-hidden="true" />
-              Valid &middot; Active
-            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1E1E]">
+              {certificate.participantName}
+            </h2>
+            <p className="text-sm text-[#5F6368] mt-1">
+              {certificateTypeLabel} &middot;{' '}
+              <span className="font-semibold text-[#1E1E1E]">{eventName}</span>
+            </p>
           </div>
 
-          {/* Unified Action Bar */}
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleDownloadCertificate}
-                disabled={downloading}
-                className="gdg-btn-primary inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold cursor-pointer disabled:opacity-60"
-              >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span>{downloading ? 'Preparing certificate…' : 'Download certificate'}</span>
-              </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleDownloadCertificate}
+              disabled={downloading}
+              className="gdg-btn-primary inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-60"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              <span>{downloading ? 'Preparing…' : 'Download Certificate'}</span>
+            </button>
 
+            <button
+              type="button"
+              onClick={handleShareLink}
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-slate-300 text-xs sm:text-sm font-semibold text-[#1E1E1E] transition-colors cursor-pointer"
+            >
+              {sharedLink ? (
+                <>
+                  <Check className="w-4 h-4 text-[#34A853] shrink-0" />
+                  <span className="text-[#137333]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-4 h-4 text-[#5F6368] shrink-0" />
+                  <span>Share</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Highlighted Credential Identifiers */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#5F6368] uppercase tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#34A853] shrink-0" />
+                <span>Credential ID</span>
+              </div>
+              <div className="mt-1 font-mono-code text-sm sm:text-base font-bold text-[#1E1E1E] truncate">
+                {certificate.credentialId}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyCredentialId}
+              title="Copy Credential ID"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-[#1E1E1E] transition-colors cursor-pointer shrink-0"
+            >
+              {copiedId ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#34A853]" />
+                  <span className="text-[#137333]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-[#5F6368]" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#5F6368] uppercase tracking-wider">
+              <Hash className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
+              <span>Certificate Number</span>
+            </div>
+            <div className="mt-1 font-mono-code text-sm sm:text-base font-bold text-[#1E1E1E]">
+              {certificate.certificateNumber}
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Structured Ledger for Remaining Metadata */}
+        <dl className="rounded-xl border border-slate-200 divide-y divide-slate-200 bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+              <dt className="flex items-center gap-2 text-xs font-semibold text-[#5F6368]">
+                <Award className="w-4 h-4 text-[#EA4335] shrink-0" />
+                <span>Certificate Type</span>
+              </dt>
+              <dd className="text-xs sm:text-sm font-semibold text-[#1E1E1E] text-right">
+                {certificateTypeLabel}
+              </dd>
+            </div>
+
+            <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+              <dt className="flex items-center gap-2 text-xs font-semibold text-[#5F6368]">
+                <CheckCircle2 className="w-4 h-4 text-[#34A853] shrink-0" />
+                <span>Validity Status</span>
+              </dt>
+              <dd className="text-xs sm:text-sm font-bold text-[#137333] text-right">
+                Active &amp; Verified
+              </dd>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+              <dt className="flex items-center gap-2 text-xs font-semibold text-[#5F6368]">
+                <Calendar className="w-4 h-4 text-[#4285F4] shrink-0" />
+                <span>Event Date</span>
+              </dt>
+              <dd className="text-xs sm:text-sm font-semibold text-[#1E1E1E] text-right">
+                {eventDate}
+              </dd>
+            </div>
+
+            <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+              <dt className="flex items-center gap-2 text-xs font-semibold text-[#5F6368]">
+                <CalendarCheck className="w-4 h-4 text-[#34A853] shrink-0" />
+                <span>Issue Date</span>
+              </dt>
+              <dd className="text-xs sm:text-sm font-semibold text-[#1E1E1E] text-right">
+                {issueDate}
+              </dd>
+            </div>
+          </div>
+
+          <div
+            className={`grid grid-cols-1 ${
+              certificate.teamName
+                ? 'sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200'
+                : ''
+            }`}
+          >
+            <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+              <dt className="flex items-center gap-2 text-xs font-semibold text-[#5F6368] shrink-0">
+                <Building2 className="w-4 h-4 text-[#5F6368] shrink-0" />
+                <span>Issuer</span>
+              </dt>
+              <dd className="text-xs sm:text-sm font-semibold text-[#1E1E1E] text-right">
+                {issuingOrganization}
+              </dd>
+            </div>
+
+            {certificate.teamName && (
+              <div className="px-4 py-3.5 flex items-center justify-between gap-4">
+                <dt className="flex items-center gap-2 text-xs font-semibold text-[#5F6368] shrink-0">
+                  <Users className="w-4 h-4 text-[#F9AB00] shrink-0" />
+                  <span>Team</span>
+                </dt>
+                <dd className="text-xs sm:text-sm font-semibold text-[#1E1E1E] text-right">
+                  {certificate.teamName}{' '}
+                  {certificate.teamCode && (
+                    <span className="font-mono-code text-xs text-[#5F6368]">
+                      ({certificate.teamCode})
+                    </span>
+                  )}
+                </dd>
+              </div>
+            )}
+          </div>
+        </dl>
+
+        {/* Hidden QR source used when generating downloadable certificate */}
+        <div ref={qrContainerRef} className="sr-only" aria-hidden="true">
+          <QRCodeSVG
+            value={verificationUrl}
+            size={132}
+            fgColor="#202124"
+            bgColor="#FFFFFF"
+          />
+        </div>
+
+        {certificate.previewUrl && (
+          <div className="rounded-xl border border-slate-200 bg-[#F8F9FA] p-3">
+            <p className="text-xs font-semibold text-[#5F6368] mb-2">
+              Authorized Certificate Preview
+            </p>
+            <img
+              src={certificate.previewUrl}
+              alt={`Certificate preview for ${certificate.participantName}`}
+              className="w-full rounded-lg border border-slate-200 bg-white"
+              loading="lazy"
+            />
+          </div>
+        )}
+
+        {/* Bottom LinkedIn & Verify Another Bar */}
+        <div className="pt-2 space-y-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handlePostOnLinkedIn}
                 className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] active:translate-y-[1px] active:shadow-none text-xs font-bold transition-all cursor-pointer"
               >
                 <Linkedin className="w-3.5 h-3.5 shrink-0" />
-                <span>Post certificate on LinkedIn</span>
+                <span>Post on LinkedIn</span>
                 <ExternalLink className="w-3 h-3 opacity-80 shrink-0" />
               </button>
 
@@ -324,186 +488,23 @@ export function ValidCertificateView({
                 <span>Add to LinkedIn Profile</span>
                 <ExternalLink className="w-3 h-3 text-[#5F6368] shrink-0" />
               </a>
-
-              <button
-                type="button"
-                onClick={handleCopyCredentialId}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-[#1E1E1E] transition-colors cursor-pointer"
-              >
-                {copiedId ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#34A853] shrink-0" />
-                    <span className="text-[#137333]">Credential ID copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
-                    <span>Copy credential ID</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleShareLink}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8F0FE] hover:bg-[#C3ECF6] border border-[#4285F4]/40 text-xs font-bold text-[#1A73E8] transition-colors cursor-pointer"
-              >
-                {sharedLink ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 shrink-0" />
-                    <span>Verification link copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>Share verification link</span>
-                  </>
-                )}
-              </button>
             </div>
 
-            {linkedInHint && (
-              <p className="text-xs font-semibold text-[#137333]">
-                Your certificate PNG has been downloaded — click the Photo icon in the LinkedIn post window to attach it.
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Structured Credential Metadata */}
-        <div className="pt-6 space-y-6">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#34A853]" />
-                Credential ID
-              </dt>
-              <dd className="mt-1 font-mono-code text-sm font-bold text-[#1E1E1E] break-all">
-                {certificate.credentialId}
-              </dd>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <Hash className="w-3.5 h-3.5 text-[#4285F4]" />
-                Certificate Number
-              </dt>
-              <dd className="mt-1 font-mono-code text-sm font-bold text-[#1E1E1E] break-all">
-                {certificate.certificateNumber}
-              </dd>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <Award className="w-3.5 h-3.5 text-[#EA4335]" />
-                Certificate Type
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
-                {certificateTypeLabel}
-              </dd>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#34A853]" />
-                Validity Status
-              </dt>
-              <dd className="mt-1 text-sm font-bold text-[#137333]">
-                Active &amp; Verified
-              </dd>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <Calendar className="w-3.5 h-3.5 text-[#4285F4]" />
-                Event Date
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
-                {eventDate}
-              </dd>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <CalendarCheck className="w-3.5 h-3.5 text-[#34A853]" />
-                Issue Date
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
-                {issueDate}
-              </dd>
-            </div>
-
-            <div
-              className={`p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200 ${
-                certificate.teamName ? '' : 'sm:col-span-2'
-              }`}
+            <button
+              type="button"
+              onClick={onVerifyAnother}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#4285F4] hover:text-[#1A73E8] hover:underline cursor-pointer self-start sm:self-center"
             >
-              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                <Building2 className="w-3.5 h-3.5 text-[#5F6368]" />
-                Issuing Organization
-              </dt>
-              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
-                {issuingOrganization}
-              </dd>
-            </div>
-
-            {certificate.teamName && (
-              <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
-                  <Users className="w-3.5 h-3.5 text-[#F9AB00]" />
-                  Team
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
-                  {certificate.teamName}{' '}
-                  {certificate.teamCode && (
-                    <span className="font-mono-code text-xs text-[#5F6368]">
-                      ({certificate.teamCode})
-                    </span>
-                  )}
-                </dd>
-              </div>
-            )}
-          </dl>
-
-          {/* Hidden QR source used when generating downloadable certificate */}
-          <div ref={qrContainerRef} className="sr-only" aria-hidden="true">
-            <QRCodeSVG
-              value={verificationUrl}
-              size={132}
-              fgColor="#202124"
-              bgColor="#FFFFFF"
-            />
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Verify another certificate</span>
+            </button>
           </div>
 
-          {certificate.previewUrl && (
-            <div className="rounded-xl border border-slate-200 bg-[#F8F9FA] p-3">
-              <p className="text-xs font-semibold text-[#5F6368] mb-2">
-                Authorized Certificate Preview
-              </p>
-              <img
-                src={certificate.previewUrl}
-                alt={`Certificate preview for ${certificate.participantName}`}
-                className="w-full rounded-lg border border-slate-200 bg-white"
-                loading="lazy"
-              />
-            </div>
+          {linkedInHint && (
+            <p className="text-xs font-semibold text-[#137333]">
+              Your certificate PNG has been downloaded — click the Photo icon in the LinkedIn post window to attach it.
+            </p>
           )}
-        </div>
-
-        {/* Footer Action Row */}
-        <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-[#5F6368]">
-            Event: <span className="font-semibold text-[#1E1E1E]">{eventName}</span>
-            {certificate.eventVenue ? ` · ${certificate.eventVenue}` : ''}
-          </p>
-          <button
-            type="button"
-            onClick={onVerifyAnother}
-            className="gdg-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Verify another certificate</span>
-          </button>
         </div>
       </div>
     </section>

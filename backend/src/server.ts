@@ -35,12 +35,12 @@ app.set('trust proxy', 1);
 app.use(helmet());
 
 const allowedOrigins = CORS_ORIGIN.split(',')
-  .map((o) => o.trim())
-  .filter((o) => o.length > 0);
+  .map((o: string) => o.trim())
+  .filter((o: string) => o.length > 0);
 
 app.use(
   cors({
-    origin: (origin, callback) => {
+    origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
       if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
         callback(null, true);
         return;

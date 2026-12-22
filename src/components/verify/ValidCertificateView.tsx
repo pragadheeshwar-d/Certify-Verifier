@@ -287,46 +287,68 @@ export function ValidCertificateView({
       {/* Main Certificate Record Body */}
       <div className="p-6 sm:p-8">
         {/* Recipient & Certificate Type */}
-        <div className="pb-6 border-b border-[#E8EAED] flex flex-col gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5F6368]">
-                Awarded To
-              </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#202124]">
-                {certificate.participantName}
-              </h2>
-              <p className="mt-1.5 text-sm text-[#5F6368]">
-                <span className="font-medium text-[#1A73E8]">{certificateTypeLabel}</span>
-                {' · '}
-                <span className="font-medium text-[#202124]">{eventName}</span>
-              </p>
-            </div>
+        <div className="pb-6 border-b border-[#E8EAED] space-y-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#5F6368]">
+              Awarded To
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#202124]">
+              {certificate.participantName}
+            </h2>
+            <p className="mt-1.5 text-sm text-[#5F6368]">
+              <span className="font-medium text-[#1A73E8]">{certificateTypeLabel}</span>
+              {' · '}
+              <span className="font-medium text-[#202124]">{eventName}</span>
+            </p>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+          {/* Unified Action Bar */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleDownloadCertificate}
                 disabled={downloading}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] disabled:opacity-60 text-xs font-medium text-white transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] disabled:opacity-60 text-xs font-medium text-white transition-colors cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>{downloading ? 'Preparing certificate…' : 'Download certificate'}</span>
               </button>
 
               <button
                 type="button"
+                onClick={handlePostOnLinkedIn}
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-xs font-medium text-white transition-colors cursor-pointer"
+              >
+                <Linkedin className="w-3.5 h-3.5 shrink-0" />
+                <span>Post certificate on LinkedIn</span>
+                <ExternalLink className="w-3 h-3 opacity-80 shrink-0" />
+              </button>
+
+              <a
+                href={linkedInAddUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-white hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-[#0A66C2] shrink-0" />
+                <span>Add to LinkedIn Profile</span>
+                <ExternalLink className="w-3 h-3 text-[#5F6368] shrink-0" />
+              </a>
+
+              <button
+                type="button"
                 onClick={handleCopyCredentialId}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8F9FA] hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#F8F9FA] hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors cursor-pointer"
               >
                 {copiedId ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#137333]" />
+                    <Check className="w-3.5 h-3.5 text-[#137333] shrink-0" />
                     <span className="text-[#137333]">Credential ID copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-[#5F6368]" />
+                    <Copy className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
                     <span>Copy credential ID</span>
                   </>
                 )}
@@ -335,46 +357,20 @@ export function ValidCertificateView({
               <button
                 type="button"
                 onClick={handleShareLink}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-xs font-medium text-[#1A73E8] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-xs font-medium text-[#1A73E8] transition-colors cursor-pointer"
               >
                 {sharedLink ? (
                   <>
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5 shrink-0" />
                     <span>Verification link copied</span>
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-3.5 h-3.5" />
+                    <Share2 className="w-3.5 h-3.5 shrink-0" />
                     <span>Share verification link</span>
                   </>
                 )}
               </button>
-            </div>
-          </div>
-
-          {/* LinkedIn Actions */}
-          <div className="flex flex-col gap-2 pt-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePostOnLinkedIn}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-xs font-medium text-white transition-colors cursor-pointer"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-                <span>Post certificate on LinkedIn</span>
-                <ExternalLink className="w-3 h-3 opacity-80" />
-              </button>
-
-              <a
-                href={linkedInAddUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors"
-              >
-                <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-                <span>Add to LinkedIn Profile</span>
-                <ExternalLink className="w-3 h-3 text-[#5F6368]" />
-              </a>
             </div>
 
             {linkedInHint && (
@@ -448,7 +444,11 @@ export function ValidCertificateView({
               </dd>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] sm:col-span-2">
+            <div
+              className={`p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] ${
+                certificate.teamName ? '' : 'sm:col-span-2'
+              }`}
+            >
               <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
                 <Building2 className="w-3.5 h-3.5 text-[#5F6368]" />
                 Issuing Organization
@@ -459,7 +459,7 @@ export function ValidCertificateView({
             </div>
 
             {certificate.teamName && (
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] sm:col-span-2">
+              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
                 <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
                   <Users className="w-3.5 h-3.5 text-[#F9AB00]" />
                   Team

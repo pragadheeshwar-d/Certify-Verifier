@@ -122,7 +122,7 @@ export function ValidCertificateView({
       setCopiedId(true);
       window.setTimeout(() => setCopiedId(false), 2000);
     } catch {
-      // Ignore clipboard errors in restricted contexts
+      // Ignore clipboard errors
     }
   };
 
@@ -136,7 +136,7 @@ export function ValidCertificateView({
         });
         return;
       } catch {
-        // User cancelled or share failed; fall back to clipboard
+        // Fallback to clipboard
       }
     }
 
@@ -250,56 +250,45 @@ export function ValidCertificateView({
     try {
       await downloadCertificateFile();
     } catch {
-      // Ignore download errors if popup/template fetch fails
+      // Ignore download errors
     }
   };
 
   return (
     <section
       aria-label="Verified Certificate Details"
-      className="bg-white rounded-3xl border border-[#DADCE0] shadow-[0_1px_2px_rgba(60,64,67,0.08),0_4px_12px_rgba(60,64,67,0.05)] overflow-hidden"
+      className="bg-white border-[1.5px] border-[#1E1E1E] rounded-2xl overflow-hidden shadow-[0_6px_0_#1E1E1E]"
     >
-      {/* Google 4-color top accent */}
-      <div aria-hidden="true" className="google-bar h-1.5 w-full" />
-
-      {/* Verified Status Header Banner */}
-      <div className="bg-[#E6F4EA]/70 border-b border-[#CEEAD6] px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-[#137333] text-white flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-4.5 h-4.5" />
-          </div>
-          <div>
-            <div className="text-sm font-semibold text-[#137333]">
-              Certificate Verified
-            </div>
-            <div className="text-xs text-[#1E8E3E]">
-              Authentic digital credential confirmed in official registry
-            </div>
-          </div>
-        </div>
-
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#A8DAB5] text-xs font-semibold text-[#137333]">
-          <span className="w-2 h-2 rounded-full bg-[#34A853]" aria-hidden="true" />
-          Valid &middot; Active
-        </span>
+      {/* Top Google 4-color stripe */}
+      <div aria-hidden="true" className="h-2 grid grid-cols-4">
+        <div className="bg-[#4285F4]" />
+        <div className="bg-[#EA4335]" />
+        <div className="bg-[#FBBC05]" />
+        <div className="bg-[#34A853]" />
       </div>
 
-      {/* Main Certificate Record Body */}
       <div className="p-6 sm:p-8">
-        {/* Recipient & Certificate Type */}
-        <div className="pb-6 border-b border-[#E8EAED] space-y-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#5F6368]">
-              Awarded To
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#202124]">
-              {certificate.participantName}
-            </h2>
-            <p className="mt-1.5 text-sm text-[#5F6368]">
-              <span className="font-medium text-[#1A73E8]">{certificateTypeLabel}</span>
-              {' · '}
-              <span className="font-medium text-[#202124]">{eventName}</span>
-            </p>
+        {/* Recipient & Actions */}
+        <div className="pb-6 border-b border-slate-200 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] text-[#137333] text-xs font-bold uppercase tracking-wider mb-2">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Verified Official Certificate</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1E1E]">
+                {certificate.participantName}
+              </h2>
+              <p className="text-sm text-[#5F6368] mt-1">
+                {certificateTypeLabel} &middot;{' '}
+                <span className="font-semibold text-[#1E1E1E]">{eventName}</span>
+              </p>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/40 text-xs font-bold text-[#137333]">
+              <span className="w-2 h-2 rounded-full bg-[#34A853]" aria-hidden="true" />
+              Valid &middot; Active
+            </span>
           </div>
 
           {/* Unified Action Bar */}
@@ -309,7 +298,7 @@ export function ValidCertificateView({
                 type="button"
                 onClick={handleDownloadCertificate}
                 disabled={downloading}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] disabled:opacity-60 text-xs font-medium text-white transition-colors cursor-pointer"
+                className="gdg-btn-primary inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl text-xs font-bold cursor-pointer disabled:opacity-60"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>{downloading ? 'Preparing certificate…' : 'Download certificate'}</span>
@@ -318,7 +307,7 @@ export function ValidCertificateView({
               <button
                 type="button"
                 onClick={handlePostOnLinkedIn}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-xs font-medium text-white transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] active:translate-y-[1px] active:shadow-none text-xs font-bold transition-all cursor-pointer"
               >
                 <Linkedin className="w-3.5 h-3.5 shrink-0" />
                 <span>Post certificate on LinkedIn</span>
@@ -329,7 +318,7 @@ export function ValidCertificateView({
                 href={linkedInAddUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-white hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-white hover:bg-[#F8F9FA] text-[#1E1E1E] border border-slate-300 text-xs font-semibold transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5 text-[#0A66C2] shrink-0" />
                 <span>Add to LinkedIn Profile</span>
@@ -339,11 +328,11 @@ export function ValidCertificateView({
               <button
                 type="button"
                 onClick={handleCopyCredentialId}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#F8F9FA] hover:bg-[#F1F3F4] border border-[#DADCE0] text-xs font-medium text-[#202124] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-[#1E1E1E] transition-colors cursor-pointer"
               >
                 {copiedId ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#137333] shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#34A853] shrink-0" />
                     <span className="text-[#137333]">Credential ID copied</span>
                   </>
                 ) : (
@@ -357,7 +346,7 @@ export function ValidCertificateView({
               <button
                 type="button"
                 onClick={handleShareLink}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-xs font-medium text-[#1A73E8] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#E8F0FE] hover:bg-[#C3ECF6] border border-[#4285F4]/40 text-xs font-bold text-[#1A73E8] transition-colors cursor-pointer"
               >
                 {sharedLink ? (
                   <>
@@ -374,97 +363,97 @@ export function ValidCertificateView({
             </div>
 
             {linkedInHint && (
-              <p className="text-xs text-[#137333]">
+              <p className="text-xs font-semibold text-[#137333]">
                 Your certificate PNG has been downloaded — click the Photo icon in the LinkedIn post window to attach it.
               </p>
             )}
           </div>
         </div>
 
-        {/* Structured Credential Metadata + Optional Authorized Public Preview */}
+        {/* Structured Credential Metadata */}
         <div className="pt-6 space-y-6">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#137333]" />
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#34A853]" />
                 Credential ID
               </dt>
-              <dd className="mt-1.5 font-mono-code text-sm font-semibold text-[#202124] break-all">
+              <dd className="mt-1 font-mono-code text-sm font-bold text-[#1E1E1E] break-all">
                 {certificate.credentialId}
               </dd>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
-                <Hash className="w-3.5 h-3.5 text-[#1A73E8]" />
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
+                <Hash className="w-3.5 h-3.5 text-[#4285F4]" />
                 Certificate Number
               </dt>
-              <dd className="mt-1.5 font-mono-code text-sm font-semibold text-[#202124] break-all">
+              <dd className="mt-1 font-mono-code text-sm font-bold text-[#1E1E1E] break-all">
                 {certificate.certificateNumber}
               </dd>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
                 <Award className="w-3.5 h-3.5 text-[#EA4335]" />
                 Certificate Type
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-[#202124]">
+              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
                 {certificateTypeLabel}
               </dd>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#137333]" />
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#34A853]" />
                 Validity Status
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-[#137333]">
+              <dd className="mt-1 text-sm font-bold text-[#137333]">
                 Active &amp; Verified
               </dd>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
-                <Calendar className="w-3.5 h-3.5 text-[#1A73E8]" />
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
+                <Calendar className="w-3.5 h-3.5 text-[#4285F4]" />
                 Event Date
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-[#202124]">
+              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
                 {eventDate}
               </dd>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
                 <CalendarCheck className="w-3.5 h-3.5 text-[#34A853]" />
                 Issue Date
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-[#202124]">
+              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
                 {issueDate}
               </dd>
             </div>
 
             <div
-              className={`p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] ${
+              className={`p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200 ${
                 certificate.teamName ? '' : 'sm:col-span-2'
               }`}
             >
-              <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
+              <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
                 <Building2 className="w-3.5 h-3.5 text-[#5F6368]" />
                 Issuing Organization
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-[#202124]">
+              <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
                 {issuingOrganization}
               </dd>
             </div>
 
             {certificate.teamName && (
-              <div className="p-4 rounded-2xl bg-[#F8F9FA] border border-[#E8EAED]">
-                <dt className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368]">
+              <div className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
+                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] uppercase tracking-wide">
                   <Users className="w-3.5 h-3.5 text-[#F9AB00]" />
                   Team
                 </dt>
-                <dd className="mt-1.5 text-sm font-medium text-[#202124]">
+                <dd className="mt-1 text-sm font-semibold text-[#1E1E1E]">
                   {certificate.teamName}{' '}
                   {certificate.teamCode && (
                     <span className="font-mono-code text-xs text-[#5F6368]">
@@ -487,14 +476,14 @@ export function ValidCertificateView({
           </div>
 
           {certificate.previewUrl && (
-            <div className="rounded-2xl border border-[#E8EAED] bg-[#F8F9FA] p-3">
-              <p className="text-xs font-medium text-[#5F6368] mb-2">
+            <div className="rounded-xl border border-slate-200 bg-[#F8F9FA] p-3">
+              <p className="text-xs font-semibold text-[#5F6368] mb-2">
                 Authorized Certificate Preview
               </p>
               <img
                 src={certificate.previewUrl}
                 alt={`Certificate preview for ${certificate.participantName}`}
-                className="w-full rounded-xl border border-[#E8EAED] bg-white"
+                className="w-full rounded-lg border border-slate-200 bg-white"
                 loading="lazy"
               />
             </div>
@@ -502,15 +491,15 @@ export function ValidCertificateView({
         </div>
 
         {/* Footer Action Row */}
-        <div className="mt-8 pt-6 border-t border-[#E8EAED] flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs text-[#5F6368]">
-            Event: <span className="font-medium text-[#202124]">{eventName}</span>
+            Event: <span className="font-semibold text-[#1E1E1E]">{eventName}</span>
             {certificate.eventVenue ? ` · ${certificate.eventVenue}` : ''}
           </p>
           <button
             type="button"
             onClick={onVerifyAnother}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] text-white text-sm font-medium transition-colors cursor-pointer"
+            className="gdg-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Verify another certificate</span>

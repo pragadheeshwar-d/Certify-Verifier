@@ -12,28 +12,13 @@ export function VerificationInProgressCard() {
     <div
       role="status"
       aria-live="polite"
-      className="bg-white rounded-3xl border border-[#E8EAED] shadow-[0_1px_2px_rgba(60,64,67,0.08),0_2px_6px_rgba(60,64,67,0.04)] p-8 sm:p-10"
+      className="bg-white border-[1.5px] border-[#1E1E1E] rounded-2xl p-10 text-center shadow-[0_4px_0_#1E1E1E]"
     >
-      <div className="flex flex-col items-center text-center">
-        <div className="w-12 h-12 rounded-full bg-[#E8F0FE] flex items-center justify-center mb-4">
-          <div className="w-6 h-6 border-[2.5px] border-[#1A73E8] border-t-transparent rounded-full animate-spin" />
-        </div>
-        <h2 className="text-lg font-semibold text-[#202124]">
-          Verification in progress
-        </h2>
-        <p className="mt-1.5 text-sm text-[#5F6368] max-w-md">
-          Checking the official TechXmas 2026 credential registry…
-        </p>
-
-        {/* Subtle MD3 skeleton preview */}
-        <div className="w-full max-w-lg mt-8 space-y-3" aria-hidden="true">
-          <div className="h-4 bg-[#F1F3F4] rounded-full w-2/3 mx-auto animate-pulse" />
-          <div className="grid grid-cols-2 gap-3 pt-2">
-            <div className="h-14 bg-[#F8F9FA] border border-[#F1F3F4] rounded-xl animate-pulse" />
-            <div className="h-14 bg-[#F8F9FA] border border-[#F1F3F4] rounded-xl animate-pulse" />
-          </div>
-        </div>
-      </div>
+      <div className="inline-block w-8 h-8 border-4 border-[#4285F4] border-t-transparent rounded-full animate-spin mb-3" />
+      <h2 className="text-base font-bold text-[#1E1E1E]">Verification in progress</h2>
+      <p className="mt-1 text-sm font-medium text-[#5F6368]">
+        Verifying credential in official TechXmas 2026 registry…
+      </p>
     </div>
   );
 }
@@ -54,52 +39,47 @@ export function CertificateRevokedCard({
   return (
     <div
       role="alert"
-      className="bg-white rounded-3xl border border-[#F6AEA9] shadow-[0_1px_2px_rgba(60,64,67,0.08),0_2px_6px_rgba(60,64,67,0.04)] overflow-hidden"
+      className="bg-white border-[1.5px] border-[#EA4335] rounded-2xl p-8 text-center shadow-[0_4px_0_#EA4335]"
     >
-      <div className="h-1.5 bg-[#D93025]" />
-      <div className="p-8 sm:p-10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#FCE8E6] text-[#C5221F] flex items-center justify-center mx-auto mb-4">
-          <ShieldOff className="w-7 h-7" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCE8E6] text-[#C5221F] text-xs font-semibold tracking-wide uppercase mb-3">
-          Credential Revoked
-        </div>
-        <h2 className="text-xl sm:text-2xl font-semibold text-[#202124]">
-          This certificate has been revoked
-        </h2>
-        <p className="mt-2 text-sm text-[#5F6368] max-w-lg mx-auto leading-relaxed">
-          The credential{' '}
-          <span className="font-mono-code font-semibold text-[#202124] bg-[#F1F3F4] px-2 py-0.5 rounded-md">
-            {code}
-          </span>{' '}
-          {participantName ? `formerly issued to ${participantName} ` : ''}is no longer valid and cannot be used as proof of participation.
-        </p>
+      <div className="w-12 h-12 rounded-full bg-[#FDE8E8] flex items-center justify-center mx-auto mb-3">
+        <ShieldOff className="w-6 h-6 text-[#EA4335]" />
+      </div>
+      <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FDE8E8] text-[#B3261E] text-xs font-bold uppercase tracking-wider mb-2">
+        Credential Revoked
+      </div>
+      <h2 className="text-xl font-extrabold text-[#1E1E1E]">
+        This certificate has been revoked
+      </h2>
+      <p className="text-sm text-[#5F6368] mt-1.5 max-w-lg mx-auto">
+        The credential{' '}
+        <span className="font-mono-code font-bold text-[#1E1E1E]">{code}</span>{' '}
+        {participantName ? `formerly issued to ${participantName} ` : ''}is no longer valid.
+      </p>
 
-        {(reason || revokedAt) && (
-          <div className="mt-5 max-w-md mx-auto rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] p-4 text-left text-xs text-[#5F6368] space-y-1">
-            {revokedAt && (
-              <div>
-                <span className="font-semibold text-[#202124]">Revoked on:</span> {revokedAt}
-              </div>
-            )}
-            {reason && (
-              <div>
-                <span className="font-semibold text-[#202124]">Note:</span> {reason}
-              </div>
-            )}
-          </div>
-        )}
-
-        <div className="mt-7">
-          <button
-            type="button"
-            onClick={onReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] text-white text-sm font-medium transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Verify another certificate</span>
-          </button>
+      {(reason || revokedAt) && (
+        <div className="mt-4 max-w-md mx-auto rounded-xl bg-[#F8F9FA] border border-slate-200 p-3.5 text-left text-xs text-[#5F6368] space-y-1">
+          {revokedAt && (
+            <div>
+              <span className="font-bold text-[#1E1E1E]">Revoked on:</span> {revokedAt}
+            </div>
+          )}
+          {reason && (
+            <div>
+              <span className="font-bold text-[#1E1E1E]">Note:</span> {reason}
+            </div>
+          )}
         </div>
+      )}
+
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={onReset}
+          className="gdg-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+        >
+          <RotateCcw className="w-4 h-4" />
+          <span>Verify another certificate</span>
+        </button>
       </div>
     </div>
   );
@@ -115,46 +95,29 @@ export function CertificateNotFoundCard({
   return (
     <div
       role="status"
-      className="bg-white rounded-3xl border border-[#E8EAED] shadow-[0_1px_2px_rgba(60,64,67,0.08),0_2px_6px_rgba(60,64,67,0.04)] overflow-hidden"
+      className="bg-white border-[1.5px] border-[#EA4335] rounded-2xl p-8 text-center shadow-[0_4px_0_#EA4335]"
     >
-      <div className="h-1.5 bg-[#D93025]" />
-      <div className="p-8 sm:p-10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#FCE8E6] text-[#C5221F] flex items-center justify-center mx-auto mb-4">
-          <SearchX className="w-7 h-7" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCE8E6] text-[#C5221F] text-xs font-semibold tracking-wide uppercase mb-3">
-          Not Found
-        </div>
-        <h2 className="text-xl sm:text-2xl font-semibold text-[#202124]">
-          Certificate not found
-        </h2>
-        <p className="mt-2 text-sm text-[#5F6368] max-w-lg mx-auto leading-relaxed">
-          No official TechXmas 2026 certificate matched{' '}
-          <span className="font-mono-code font-semibold text-[#202124] bg-[#F1F3F4] px-2 py-0.5 rounded-md">
-            {code}
-          </span>
-          .
-        </p>
+      <div className="w-12 h-12 rounded-full bg-[#FDE8E8] flex items-center justify-center mx-auto mb-3">
+        <SearchX className="w-6 h-6 text-[#EA4335]" />
+      </div>
+      <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FDE8E8] text-[#B3261E] text-xs font-bold uppercase tracking-wider mb-2">
+        Not Found
+      </div>
+      <h2 className="text-xl font-extrabold text-[#1E1E1E]">Certificate Not Found</h2>
+      <p className="text-sm text-[#5F6368] mt-1.5 max-w-md mx-auto">
+        No official TechXmas 2026 certificate matched{' '}
+        <span className="font-mono-code font-bold text-[#1E1E1E]">{code}</span>. Please double-check the Credential ID or Certificate Number and try again.
+      </p>
 
-        <div className="mt-6 max-w-md mx-auto rounded-2xl bg-[#F8F9FA] border border-[#E8EAED] p-4 text-left text-xs text-[#5F6368] space-y-1.5">
-          <p className="font-semibold text-[#202124]">Troubleshooting tips:</p>
-          <ul className="list-disc list-inside space-y-1">
-            <li>Verify there are no extra spaces or missing hyphens.</li>
-            <li>Check similar characters such as <span className="font-mono-code">0</span> vs <span className="font-mono-code">O</span>.</li>
-            <li>Use either the Credential ID (<span className="font-mono-code">CTQ26-…</span>) or Certificate Number (<span className="font-mono-code">CTQ2026-…</span>).</li>
-          </ul>
-        </div>
-
-        <div className="mt-7">
-          <button
-            type="button"
-            onClick={onReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] text-white text-sm font-medium transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Verify another certificate</span>
-          </button>
-        </div>
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={onReset}
+          className="gdg-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+        >
+          <RotateCcw className="w-4 h-4" />
+          <span>Verify another certificate</span>
+        </button>
       </div>
     </div>
   );
@@ -172,41 +135,33 @@ export function InvalidFormatCard({
   return (
     <div
       role="alert"
-      className="bg-white rounded-3xl border border-[#FDE293] shadow-[0_1px_2px_rgba(60,64,67,0.08),0_2px_6px_rgba(60,64,67,0.04)] overflow-hidden"
+      className="bg-white border-[1.5px] border-[#F9AB00] rounded-2xl p-8 text-center shadow-[0_4px_0_#F9AB00]"
     >
-      <div className="h-1.5 bg-[#F9AB00]" />
-      <div className="p-8 sm:p-10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E0] text-[#B06000] flex items-center justify-center mx-auto mb-4">
-          <AlertCircle className="w-7 h-7" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF7E0] text-[#B06000] text-xs font-semibold tracking-wide uppercase mb-3">
-          Invalid Format
-        </div>
-        <h2 className="text-xl sm:text-2xl font-semibold text-[#202124]">
-          Invalid credential format
-        </h2>
-        <p className="mt-2 text-sm text-[#5F6368] max-w-lg mx-auto leading-relaxed">
-          {code ? (
-            <>
-              <span className="font-mono-code font-semibold text-[#202124] bg-[#F1F3F4] px-2 py-0.5 rounded-md">
-                {code}
-              </span>{' '}
-              does not match a recognized credential format.{' '}
-            </>
-          ) : null}
-          {message}
-        </p>
+      <div className="w-12 h-12 rounded-full bg-[#FFE7A5] flex items-center justify-center mx-auto mb-3">
+        <AlertCircle className="w-6 h-6 text-[#B06000]" />
+      </div>
+      <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFE7A5] text-[#7C4A00] text-xs font-bold uppercase tracking-wider mb-2">
+        Invalid Format
+      </div>
+      <h2 className="text-xl font-extrabold text-[#1E1E1E]">Invalid Credential Format</h2>
+      <p className="text-sm text-[#5F6368] mt-1.5 max-w-lg mx-auto">
+        {code ? (
+          <>
+            <span className="font-mono-code font-bold text-[#1E1E1E]">{code}</span> does not match a recognized credential format.{' '}
+          </>
+        ) : null}
+        {message}
+      </p>
 
-        <div className="mt-7">
-          <button
-            type="button"
-            onClick={onReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] text-white text-sm font-medium transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Try another ID</span>
-          </button>
-        </div>
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={onReset}
+          className="gdg-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+        >
+          <RotateCcw className="w-4 h-4" />
+          <span>Try another ID</span>
+        </button>
       </div>
     </div>
   );
@@ -224,40 +179,30 @@ export function ServiceUnavailableCard({
   return (
     <div
       role="alert"
-      className="bg-white rounded-3xl border border-[#E8EAED] shadow-[0_1px_2px_rgba(60,64,67,0.08),0_2px_6px_rgba(60,64,67,0.04)] overflow-hidden"
+      className="bg-white border-[1.5px] border-[#1E1E1E] rounded-2xl p-8 text-center shadow-[0_4px_0_#1E1E1E]"
     >
-      <div className="h-1.5 bg-[#5F6368]" />
-      <div className="p-8 sm:p-10 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#F1F3F4] text-[#5F6368] flex items-center justify-center mx-auto mb-4">
-          <CloudOff className="w-7 h-7" />
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F3F4] text-[#3C4043] text-xs font-semibold tracking-wide uppercase mb-3">
-          Service Unavailable
-        </div>
-        <h2 className="text-xl sm:text-2xl font-semibold text-[#202124]">
-          Service temporarily unavailable
-        </h2>
-        <p className="mt-2 text-sm text-[#5F6368] max-w-lg mx-auto leading-relaxed">
-          {message}
-        </p>
+      <div className="w-12 h-12 rounded-full bg-[#F0F0F0] border border-[#1E1E1E] flex items-center justify-center mx-auto mb-3">
+        <CloudOff className="w-6 h-6 text-[#1E1E1E]" />
+      </div>
+      <h2 className="text-xl font-extrabold text-[#1E1E1E]">Service Temporarily Unavailable</h2>
+      <p className="text-sm text-[#5F6368] mt-1.5 max-w-md mx-auto">{message}</p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] text-white text-sm font-medium transition-colors cursor-pointer"
-          >
-            <RefreshCw className="w-4 h-4" />
-            <span>Retry verification</span>
-          </button>
-          <button
-            type="button"
-            onClick={onReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F1F3F4] text-[#202124] border border-[#DADCE0] text-sm font-medium transition-colors cursor-pointer"
-          >
-            <span>Back to verification home</span>
-          </button>
-        </div>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={onRetry}
+          className="gdg-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+        >
+          <RefreshCw className="w-4 h-4" />
+          <span>Retry Verification</span>
+        </button>
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#F0F0F0] text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] text-sm font-semibold cursor-pointer"
+        >
+          <span>Back to home</span>
+        </button>
       </div>
     </div>
   );

@@ -181,7 +181,14 @@ export async function verifyCertificateCode(rawCode: string): Promise<VerifyResu
           'Please provide a valid Credential ID or Certificate Number.',
       };
     } else if (res.status === 404) {
-      return { status: 'not_found', code: normalized };
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await res.json().catch(() => null);
+        if (data && data.verified === false) {
+          return { status: 'not_found', code: normalized };
+        }
+      }
+      // Non-JSON 404 (e.g. no backend mounted at /api): fall through to static registry
     } else if (res.status === 410) {
       const data = await res.json().catch(() => null);
       return {

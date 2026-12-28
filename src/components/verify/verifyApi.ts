@@ -94,6 +94,18 @@ export function formatCertificateType(certificate: Partial<VerifiedCertificate>)
   const raw = certificate.certificateType?.trim();
   if (raw) {
     const upper = raw.toUpperCase();
+    if (upper === 'FINAL_ROUND_FIRST_PLACE') {
+      return '1st Place · Final Round';
+    }
+    if (upper === 'FINAL_ROUND_SECOND_PLACE') {
+      return '2nd Place · Final Round';
+    }
+    if (upper === 'FINAL_ROUND_THIRD_PLACE') {
+      return '3rd Place · Final Round';
+    }
+    if (upper === 'FINAL_ROUND_PARTICIPATION') {
+      return 'Final Round Participation';
+    }
     if (upper === 'ROUND_1_QUIZ' || upper === 'ROUND 1 QUIZ' || upper === 'QUIZ') {
       return 'Round 1 Quiz Certificate';
     }

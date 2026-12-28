@@ -27,6 +27,8 @@ interface CertificateQrRow {
   certificate_number: string;
   credential_id: string;
   verify_url: string;
+  certificate_type: string | null;
+  event_date: string | null;
   created_at: Date;
 }
 
@@ -105,6 +107,8 @@ async function handleVerify(req: Request, res: Response, next: NextFunction) {
         certificate_number,
         credential_id,
         verify_url,
+        certificate_type,
+        event_date,
         created_at
       FROM certificate_qrs
       WHERE UPPER(credential_id) = $1
@@ -132,9 +136,10 @@ async function handleVerify(req: Request, res: Response, next: NextFunction) {
         certificateNumber: cert.certificate_number,
         credentialId: cert.credential_id,
         verifyUrl: cert.verify_url,
+        certificateType: cert.certificate_type || 'GENERAL_PARTICIPATION',
         eventName: 'TechXmas 2026',
         eventTagline: 'Help Santa and Save Christmas',
-        eventDate: 'December 20, 2026',
+        eventDate: cert.event_date || 'December 20, 2026',
         eventVenue: 'KCE Campus',
         issuer: 'GDG on Campus · Karpagam College of Engineering',
         issuedAt: cert.created_at,

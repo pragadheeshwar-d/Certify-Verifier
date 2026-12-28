@@ -166,6 +166,38 @@ export function ValidCertificateView({
       '<text id="name" x="42" y="292" font-size="40" font-weight="700">{{RECIPIENT_NAME}}</text>',
       `<text id="name" x="42" y="292" font-size="${nameFontSize}" font-weight="700">${nameEsc}</text>`
     );
+
+    const certTypeUpper = (certificate.certificateType || '').toUpperCase();
+    if (certTypeUpper === 'FINAL_ROUND_FIRST_PLACE') {
+      certSvg = certSvg
+        .replace('CERTIFICATE OF PARTICIPATION', 'CERTIFICATE OF EXCELLENCE')
+        .replace(
+          'for participating in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,',
+          'for securing <tspan font-weight="700" fill="#1e1e1e">First Place</tspan> in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,'
+        );
+    } else if (certTypeUpper === 'FINAL_ROUND_SECOND_PLACE') {
+      certSvg = certSvg
+        .replace('CERTIFICATE OF PARTICIPATION', 'CERTIFICATE OF EXCELLENCE')
+        .replace(
+          'for participating in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,',
+          'for securing <tspan font-weight="700" fill="#1e1e1e">Second Place</tspan> in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,'
+        );
+    } else if (certTypeUpper === 'FINAL_ROUND_THIRD_PLACE') {
+      certSvg = certSvg
+        .replace('CERTIFICATE OF PARTICIPATION', 'CERTIFICATE OF EXCELLENCE')
+        .replace(
+          'for participating in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,',
+          'for securing <tspan font-weight="700" fill="#1e1e1e">Third Place</tspan> in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,'
+        );
+    } else if (certTypeUpper === 'FINAL_ROUND_PARTICIPATION') {
+      certSvg = certSvg
+        .replace('CERTIFICATE OF PARTICIPATION', 'CERTIFICATE OF FINAL ROUND PARTICIPATION')
+        .replace(
+          'for participating in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,',
+          'for competing as a finalist in <tspan font-weight="700" fill="#1e1e1e">TechXmas 2026</tspan>,'
+        );
+    }
+
     certSvg = certSvg.replace('{{EVENT_DATE}}', escapeXml(eventDate));
     certSvg = certSvg.replace('{{EVENT_VENUE}}', escapeXml(eventVenue));
     certSvg = certSvg.replace(

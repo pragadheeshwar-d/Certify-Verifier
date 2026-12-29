@@ -286,7 +286,7 @@ function buildCertificateEmailHtml_(r) {
     '<p style="margin-top:0;">Hi <strong>' + name + '</strong>,</p>' +
     '<p>Congratulations on your performance in the <strong>TechXmas 2026 Campus Finale</strong>' +
     (teamName ? ' with Team <strong>' + teamName + '</strong> (<span style="font-family:monospace;">' + teamCode + '</span>)' : '') +
-    ' held on <strong>December 25, 2026</strong> at <strong>KCE Campus</strong>.</p>' +
+    ' held on <strong>December 23, 2026</strong> at <strong>KCE Campus</strong>.</p>' +
     '<p>Your official <strong>' + awardLabel + '</strong> is attached to this email as a high-resolution PNG.</p>' +
     // Structured Credential Ledger
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F8F9FA;border:1px solid #DADCE0;border-radius:10px;margin:20px 0;">' +
@@ -295,7 +295,7 @@ function buildCertificateEmailHtml_(r) {
     '<tr><td style="color:#5F6368;width:42%;">Recipient</td><td style="font-weight:700;text-align:right;">' + name + '</td></tr>' +
     '<tr><td style="color:#5F6368;">Certificate Number</td><td style="font-family:monospace;font-weight:700;text-align:right;">' + certNum + '</td></tr>' +
     '<tr><td style="color:#5F6368;">Credential ID</td><td style="font-family:monospace;font-weight:700;text-align:right;">' + credId + '</td></tr>' +
-    '<tr><td style="color:#5F6368;">Event Date</td><td style="font-weight:700;text-align:right;">December 25, 2026</td></tr>' +
+    '<tr><td style="color:#5F6368;">Event Date</td><td style="font-weight:700;text-align:right;">December 23, 2026</td></tr>' +
     '</table>' +
     '<div style="margin-top:16px;padding-top:14px;border-top:1px solid #E5E7EB;">' +
     '<a href="' + verifyUrl + '" style="display:inline-block;padding:10px 18px;background:#4285F4;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:700;border-radius:8px;border:1.5px solid #1E1E1E;margin-right:8px;">Verify Certificate Online</a>' +
